@@ -13,8 +13,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/apropos" element={<Apropos />} />
-        <Route path="/logements-pg" element={<Logements />} />
+        <Route path="/logements/:id" element={<Logements />} />
         <Route path="/err404" element={<Err404 />} />
+        <Route path="*" element={<Err404 />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>

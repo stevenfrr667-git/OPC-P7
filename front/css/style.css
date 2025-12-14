@@ -1,8 +1,7 @@
-/* =========================================
+/* =========================================================
    🌍 GLOBAL / RESET / VARIABLES
-   ========================================= */
+   ========================================================= */
 
-/* RESET TRÈS SIMPLE */
 * {
   margin: 0;
   padding: 0;
@@ -15,7 +14,7 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background-color: #ffffff;
   color: #000;
 }
@@ -26,21 +25,19 @@ body {
   flex-direction: column;
 }
 
-/* =========================================
-   🧭 HEADER (toutes pages)
-   ========================================= */
 
-/* --- HEADER --- */
+/* =========================================================
+   🧭 HEADER (toutes pages)
+   ========================================================= */
+
 .header {
   width: 100%;
   padding: 20px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-sizing: border-box;
 }
 
-/* Logo */
 .header-logo {
   width: 150px;
   height: 50px;
@@ -50,7 +47,6 @@ body {
   background-position: left center;
 }
 
-/* Navigation */
 .header-nav {
   display: flex;
   gap: 40px;
@@ -61,57 +57,33 @@ body {
   text-decoration: none;
   color: #000;
   font-weight: 500;
-  position: relative;
 }
 
-/* Soulignement au hover */
 .header-nav a:hover {
   text-decoration: underline;
 }
 
-/* Lien actif (tu peux ajouter une classe active si tu veux) */
 .header-nav a.active {
   text-decoration: underline;
   font-weight: 600;
 }
 
-/* --- Responsive HEADER --- */
-@media (max-width: 768px) {
 
-  .header {
-    padding: 20px;
-  }
-
-  .header-logo {
-    width: 120px;
-  }
-
-  .header-nav {
-    gap: 20px;
-  }
-
-  .header-nav a {
-    font-size: 16px;
-  }
-}
-
-/* =========================================
-   🏠 PAGE ACCUEIL – BANNIÈRE
-   ========================================= */
+/* =========================================================
+   🏠 HOME – BANNIÈRE
+   ========================================================= */
 
 .banner {
   max-width: 1240px;
-  margin: 0 auto;
+  width: 80%;
+  margin: 10px auto 0;
   padding: 0 20px;
-}
 
-.banner {
   position: relative;
   border-radius: 25px;
   overflow: hidden;
-  margin-top: 10px;
   height: 160px;
-  width: 80%;
+
   background-image: url("../images/bg-image.png");
   background-size: cover;
   background-position: center;
@@ -134,9 +106,10 @@ body {
   justify-content: center;
 }
 
-/* =========================================
-   🏠 PAGE ACCUEIL – MAIN / CARTES
-   ========================================= */
+
+/* =========================================================
+   🏠 HOME – CARTES
+   ========================================================= */
 
 .main {
   flex: 1;
@@ -151,6 +124,7 @@ body {
   padding: 40px 40px 50px;
   border-radius: 25px;
   background: #f6f6f6;
+
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
@@ -168,21 +142,22 @@ body {
 }
 
 .card-title {
-  position: relative;
   color: #fff;
   font-size: 12px;
   padding: 10px;
 }
 
-/* =========================================
+
+/* =========================================================
    📌 FOOTER (toutes pages)
-   ========================================= */
+   ========================================================= */
 
 .footer {
   margin-top: 40px;
   background-color: #000;
   color: #fff;
   padding: 30px 20px 20px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -202,130 +177,42 @@ body {
   font-size: 12px;
 }
 
-/* =========================================
-   📱 MEDIA QUERIES GLOBALES (CARDS / BANNIÈRE / NAV / FOOTER)
-   ========================================= */
 
-/* TABLETTE : 2 colonnes, un peu plus compact */
-@media (max-width: 900px) {
-  .cards-container {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 30px;
-    margin: 25px 15px;
-  }
-
-  .banner-text {
-    font-size: 20px;
-    padding: 0 20px;
-    text-align: center;
-  }
-
-  .nav {
-    gap: 20px;
-    font-size: 13px;
-  }
-}
-
-/* MOBILE : maquette que tu as envoyée */
-@media (max-width: 600px) {
-
-  /* header plus serré */
-  .header {
-    padding: 20px 20px 0;
-  }
-
-  .logo {
-    font-size: 28px;
-  }
-
-  .nav {
-    gap: 15px;
-    font-size: 11px;
-  }
-
-  /* bannière alignée avec les cartes */
-  .banner {
-    margin: 10px 20px 0;
-    height: 140px;
-    border-radius: 15px;
-  }
-
-  .banner-text {
-    font-size: 18px;
-    padding: 0 15px;
-    text-align: left;
-    justify-content: flex-start;
-  }
-
-  /* zone cartes : fond blanc comme ta maquette mobile */
-  .main {
-    justify-content: stretch;
-  }
-
-  .cards-container {
-    background: transparent;
-    /* plus de bloc gris */
-    margin: 20px 0 30px;
-    padding: 0 20px;
-    /* aligné avec header/bannière */
-    grid-template-columns: 1fr;
-    /* 1 carte par ligne */
-    gap: 20px;
-  }
-
-  .card {
-    height: 200px;
-    border-radius: 10px;
-  }
-
-  /* footer collé au contenu comme sur ton screen */
-  .footer {
-    margin-top: 0;
-    padding-top: 30px;
-  }
-}
-
-/* =========================================
-   🔽 COMPOSANT DROPDOWN / ARTICLE (générique)
-   ========================================= */
+/* =========================================================
+   🔽 ARTICLE (version générique si tu l’utilises ailleurs)
+   ========================================================= */
 
 .article-container {
   background-color: #ff6060;
-  /* rouge Kasa */
   color: white;
   padding: 12px 16px;
   border-radius: 6px;
   cursor: pointer;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   font-weight: 500;
-  margin-bottom: 10px;
   width: 80%;
-  align-items: center;
   margin: 10px auto;
 }
 
-/* titre */
 .article-title {
   font-size: 16px;
   margin: 0;
 }
 
-/* flèche (si tu veux rajouter un icône plus tard) */
 .article-container::after {
   content: "⌄";
-  /* flèche vers le bas */
   font-size: 20px;
   transition: transform 0.3s ease;
 }
 
-/* quand c’est ouvert */
 .article-container.open::after {
   transform: rotate(180deg);
 }
 
-/* contenu */
 .article-content {
   background: #f7f7f7;
   color: #333;
@@ -334,21 +221,18 @@ body {
   font-size: 14px;
   line-height: 1.6;
   margin-top: -5px;
-  /* colle visuellement au header */
   display: none;
-  /* masqué par défaut */
 }
 
-/* si tu ajoutes la classe "open" dynamiquement */
 .article-content.open {
   display: block;
 }
 
-/* =========================================
-   📄 PAGE A PROPOS – BANNIÈRE + PANELS
-   ========================================= */
 
-/* Bannière A Propos (image de montagne) */
+/* =========================================================
+   📄 A PROPOS
+   ========================================================= */
+
 .apropos-page {
   gap: 20px;
   display: flex;
@@ -369,97 +253,65 @@ body {
   display: block;
 }
 
-/* Container des panneaux (Fiabilité, Respect, etc.) */
 .apropos-panels {
   max-width: 1240px;
   width: 80%;
   margin: 30px auto 40px;
+
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* Lien A Propos actif dans le header */
 .nav-link-active {
   text-decoration: underline;
 }
 
-/* =========================================
-   📄 PAGE A PROPOS – MEDIA QUERIES
-   ========================================= */
-
-/* ========= ADAPTATION TABLETTE / MOBILE POUR A PROPOS ========= */
-
-@media (max-width: 900px) {
-  .apropos-banner {
-    padding: 0 20px;
-  }
-
-  .apropos-banner-image {
-    height: 180px;
-    border-radius: 15px;
-  }
-
-  .apropos-panels {
-    width: 100%;
-    padding: 0 20px;
-    margin: 25px auto 30px;
-  }
-}
-
-@media (max-width: 600px) {
-  .apropos-banner {
-    margin-top: 15px;
-    padding: 0 20px;
-  }
-
-  .apropos-banner-image {
-    height: 160px;
-    border-radius: 10px;
-  }
-
-  .apropos-panels {
-    width: 100%;
-    padding: 0 20px;
-    gap: 15px;
-  }
-
-  .dropdown-header {
-    padding: 10px 15px;
-    font-size: 14px;
-  }
-
-  .dropdown-content {
-    padding: 12px 15px;
-    font-size: 13px;
-  }
+/* (tu avais aussi apropos-pannels, je le garde) */
+.apropos-pannels {
+  width: 100%;
+  max-width: 1240px;
+  margin: 30px auto 0;
+  display: grid;
+  gap: 20px;
 }
 
 
+/* =========================================================
+   🏠 LOGEMENTS
+   ========================================================= */
 
-/* =========================================
-   🏠 PAGE LOGEMENTS (détail d'un logement)
-   ========================================= */
-
-/* Conteneur global de la page */
 .logements-page {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* On suppose que ton composant Carrousel a une div racine avec cette classe.
-   Adapte le nom si besoin (par ex .carrousel, .carousel-container, etc.) */
-.carrousel {
+/* ✅ Carrousel container (et alias de la faute pour ne rien casser) */
+.carrousel-container,
+.carrsousel-container {
   max-width: 1240px;
+  width: 86%;
   margin: 20px auto 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* si tu avais besoin du "position: relative; padding:20px" */
+.carrsousel-container {
+  position: relative;
+  padding: 20px;
+}
+
+.carrousel {
+  width: 100%;
   height: 415px;
   border-radius: 25px;
   overflow: hidden;
   position: relative;
 }
 
-/* Image du carrousel (à adapter au nom de ta classe dans le composant) */
 .carrousel-image {
   width: 100%;
   height: 100%;
@@ -467,38 +319,110 @@ body {
   display: block;
 }
 
-/* ===========================
-   TAGS (Cozy / Canal / Paris 10)
-   =========================== */
+/* ✅ Flèches (doublon supprimé, tout est ici) */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  color: #fff;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.arrow-left { left: 10px; }
+.arrow-right { right: 10px; }
+
+.carrousel-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Textes sous image */
+.carrousel-texts {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.carrousel-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--main-color);
+}
+
+.carrousel-description {
+  font-size: 16px;
+  color: #333;
+  max-width: 70%;
+}
+
+/* Bloc top */
+.logement-top {
+  position: relative;
+  max-width: 1240px;
+  width: 86%;
+  margin: 20px auto 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
 
 .tags-list {
-  max-width: 1240px;
-  margin: 20px auto 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-top: 10px;
 }
 
-/* Si ton composant TagName rend une className="tag" */
 .tag {
   background-color: var(--main-color);
   color: #fff;
   border-radius: 10px;
-  padding: 4px 12px;
+  padding: 4px 16px;
   font-size: 12px;
 }
 
-/* ===========================
-   HOST (photo + nom)
-   =========================== */
-
-.host-container {
-  max-width: 1240px;
-  margin: 20px auto 0;
+.logement-host-and-raiting-container {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+/* Host */
+.host-container {
+  position: absolute;
+  bottom: 200%;
+  display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.host-name {
+  font-size: 20px;
+  text-align: right;
+  max-width: 100px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  color: var(--main-color);
 }
 
 .host-picture {
@@ -509,87 +433,50 @@ body {
   background: #e3e3e3;
 }
 
-.host-name {
-  font-size: 14px;
-  max-width: 100px;
-  text-align: right;
+/* Rating */
+.rating {
+  position: absolute;
+  bottom: 100%;
+  display: flex;
+  gap: 10px;
 }
 
-/* ===========================
-   BLOCS DESCRIPTION / EQUIPEMENTS
-   =========================== */
+.star {
+  font-size: 20px;
+  color: #e3e3e3;
+}
 
-.article-container {
+.star.filled {
+  color: var(--main-color);
+}
+
+/* Panels */
+.logement-pannels {
+  width: 100%;
   max-width: 1240px;
-  margin: 20px auto 0;
-  border-radius: 10px;
-  overflow: hidden;
+  margin: 24px auto 40px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-/* Bandeau rouge avec le titre (Description / Equipments) */
-.article-title {
-  background-color: var(--main-color);
-  color: #fff;
-  padding: 12px 16px;
-  font-size: 16px;
-}
-
-/* Contenu gris en dessous */
-.article-content {
-  background: #f6f6f6;
-  padding: 16px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-/* ===========================
-   RESPONSIVE PAGE LOGEMENTS
-   =========================== */
-
-@media (max-width: 768px) {
-  .carrousel {
-    height: 255px;
-    border-radius: 15px;
-    margin-top: 15px;
-  }
-
-  .tags-list {
-    padding: 0 20px;
-  }
-
-  .host-container {
-    padding: 0 20px;
-  }
-
-  .article-container {
-    padding: 0 20px;
-    max-width: 100%;
-  }
-
-  .article-container .article-title {
-    border-radius: 10px 10px 0 0;
-  }
-}
-/* ===========================
-   ARTICLE (Description / Equipements)
-   =========================== */
-
+/* Article logement (dropdown) */
 .logement-article {
-  max-width: 1240px;
-  margin: 20px auto 0;
-  border-radius: 10px;
-  overflow: hidden;
   background: #f6f6f6;
+  border-radius: 5px;
+  overflow: hidden;
 }
 
-/* Header rouge */
 .logement-article-header {
   background-color: var(--main-color);
   color: #fff;
-  padding: 14px 16px;
+  padding: 15px 20px;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   cursor: pointer;
 }
 
@@ -597,82 +484,265 @@ body {
   font-size: 16px;
 }
 
-/* Flèche */
 .logement-article-arrow {
-  font-size: 22px;
+  font-size: 20px;
   transition: transform 0.3s ease;
 }
 
-/* Flèche ouverte */
 .logement-article-arrow.open {
   transform: rotate(180deg);
 }
 
-/* Contenu gris */
 .logement-article-body {
   padding: 16px;
   font-size: 14px;
   color: #333;
   background: #f6f6f6;
-  border-radius: 0 0 10px 10px;
   animation: dropdown 0.25s ease;
-}
-
-/* Animation légère */
-@keyframes dropdown {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Style mobile */
-@media (max-width: 768px) {
-  .logement-article {
-    margin: 15px 20px;
-  }
-
-  .logement-article-title {
-    font-size: 14px;
-  }
-
-  .logement-article-header {
-    padding: 12px 14px;
-  }
-}
-/* Tags + host sur la même ligne */
-.logement-top {
-  max-width: 1240px;
-  margin: 20px auto 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* Deux articles côte à côte */
-.logement-panels {
-  max-width: 1240px;
-  margin: 20px auto 40px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  line-height: 1.5;
   gap: 20px;
 }
 
-/* Responsive : empiler en colonne sur mobile */
+.equipments-list {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+
+/* =========================================================
+   ❌ PAGE 404
+   ========================================================= */
+
+.err404-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px;
+  color: var(--main-color);
+  margin: 20px;
+}
+
+.err404-content h1 {
+  font-size: 150px;
+  margin-bottom: 20px;
+}
+
+.err404-content p {
+  font-size: 18px;
+  margin-bottom: 80px;
+}
+
+.err404-content a {
+  color: #000;
+}
+
+
+/* =========================================================
+   📱 MEDIA QUERIES MOBILE (<= 768px)
+   ========================================================= */
+
 @media (max-width: 768px) {
-  .logement-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 15px;
-    padding: 0 20px;
+
+  /* Largeurs globales */
+  .banner,
+  .cards-container,
+  .carrousel-container,
+  .logement-top,
+  .logement-pannels,
+  .apropos-panels {
+    width: 92%;
   }
 
-  .logement-panels {
+  /* Header */
+  .header {
+    padding: 14px 16px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .header-logo {
+    width: 115px;
+    height: 38px;
+  }
+
+  .header-nav {
+    gap: 14px;
+  }
+
+  .header-nav a {
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  /* Home banner */
+  .banner {
+    height: 110px;
+    border-radius: 10px;
+    margin-top: 6px;
+  }
+
+  .banner-text {
+    font-size: 18px;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0 14px;
+    line-height: 1.2;
+  }
+
+  /* Home cards */
+  .cards-container {
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
     grid-template-columns: 1fr;
-    padding: 0 20px;
+    gap: 18px;
+  }
+
+  .card {
+    width: 100%;
+    height: 210px;
+    border-radius: 10px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    padding: 14px;
+    max-width: 180px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 75px;
+    gap: 8px;
+    margin: 0;
+  }
+
+  /* Logements */
+  .logements-page .carrousel {
+    height: 260px;
+    border-radius: 16px;
+  }
+
+  .logements-page .carrousel-counter {
+    display: none;
+  }
+
+  .logements-page .carrousel-title {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .logements-page .carrousel-description {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .logements-page .logement-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .logements-page .tags-list {
+    margin-top: 0;
+    gap: 8px;
+  }
+
+  .logements-page .tag {
+    font-size: 10px;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+
+  .logements-page .logement-host-and-raiting-container {
+    width: 100%;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* On annule les absolute sur mobile */
+  .logements-page .host-container,
+  .logements-page .rating {
+    position: static;
+  }
+
+  .logements-page .host-name {
+    font-size: 12px;
+    max-width: 90px;
+  }
+
+  .logements-page .host-picture {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logements-page .rating {
+    gap: 5px;
+  }
+
+  .logements-page .star {
+    font-size: 14px;
+  }
+
+  .logements-page .logement-pannels {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 24px;
+  }
+
+  .logements-page .logement-article-header {
+    padding: 12px 14px;
+    border-radius: 6px;
+  }
+
+  .logements-page .logement-article-title {
+    font-size: 13px;
+  }
+
+  .logements-page .logement-article-arrow {
+    font-size: 16px;
+  }
+
+  .logements-page .logement-article-body {
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .logements-page .equipments-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    gap: 8px;
+  }
+
+  .arrow {
+    width: 15px;
+    height: 30px;
+  }
+
+  /* A propos */
+  .apropos-pannels {
+    width: 90%;
+    margin: 50px auto 20px;
+  }
+
+  .apropos-page .footer {
+    margin-top: 40px;
+  }
+
+  /* 404 */
+  .err404-content {
+    margin: 40px;
+    padding: 50px 20px;
   }
 }
