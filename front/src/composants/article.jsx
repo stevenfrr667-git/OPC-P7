@@ -11,7 +11,7 @@ function Article({ title, text }) {
       </div>
       {open && (
         <div className="logement-article-body">
-          <p>{text}</p>
+          <span>{text}</span>
         </div>
       )}
     </article>

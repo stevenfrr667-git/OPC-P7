@@ -135,10 +135,11 @@ body {
   border-radius: 10px;
   overflow: hidden;
   height: 340px;
-  width: 340px;
   background: linear-gradient(to bottom, var(--main-color), var(--second-color));
   display: flex;
   align-items: flex-end;
+  background-size: cover;
+  background-position: center;
 }
 
 .card-title {
@@ -269,7 +270,7 @@ body {
 
 /* (tu avais aussi apropos-pannels, je le garde) */
 .apropos-pannels {
-  width: 100%;
+  width: 90%;
   max-width: 1240px;
   margin: 30px auto 0;
   display: grid;
@@ -338,8 +339,13 @@ body {
   user-select: none;
 }
 
-.arrow-left { left: 10px; }
-.arrow-right { right: 10px; }
+.arrow-left {
+  left: 10px;
+}
+
+.arrow-right {
+  right: 10px;
+}
 
 .carrousel-counter {
   position: absolute;
@@ -363,6 +369,7 @@ body {
   font-size: 32px;
   font-weight: 500;
   color: var(--main-color);
+  max-width: 600px;
 }
 
 .carrousel-description {
@@ -452,9 +459,9 @@ body {
 
 /* Panels */
 .logement-pannels {
-  width: 100%;
+  width: 90%;
   max-width: 1240px;
-  margin: 24px auto 40px;
+  margin: 30px auto 60px;
 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -463,9 +470,9 @@ body {
 
 /* Article logement (dropdown) */
 .logement-article {
-  background: #f6f6f6;
   border-radius: 5px;
   overflow: hidden;
+  max-height: fit-content;
 }
 
 .logement-article-header {
@@ -530,7 +537,8 @@ body {
 
 .err404-content h1 {
   font-size: 150px;
-  margin-bottom: 20px;
+  margin: 20px;
+
 }
 
 .err404-content p {

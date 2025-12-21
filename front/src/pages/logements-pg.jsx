@@ -21,7 +21,7 @@ function Logements() {
     }
   }, [logement, navigate]);
 
-  if (!logement) return null; 
+  if (!logement) return null;
   return (
     <div className="logements-page">
       <Header />
@@ -40,12 +40,12 @@ function Logements() {
       <div className="logement-pannels">
         <Article title="Description" text={logement.description} />
         <Article title="Équipements" text={
-          <ul className="equipments-list"> 
-          {logement.equipments.map((equipment, index) => (
-            <li key={index}>{equipment}</li>
+          <ul className="equipments-list">
+            {logement.equipments.map((equipment, index) => (
+              <li key={index}>{equipment}</li>
             ))}
           </ul>}
-          />
+        />
       </div>
       <Footers text="© 2020 Kasa. All rights reserved" />
     </div>
