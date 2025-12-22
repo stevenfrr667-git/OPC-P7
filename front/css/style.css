@@ -754,3 +754,16 @@ body {
     padding: 50px 20px;
   }
 }
+
+/* =========================================================
+   MODIFICATIONS SPECIFIQUES
+   ========================================================= */
+   .err404-page .footer {
+    margin-top: 224px;
+    gap: 20px;
+   }
+   .err404-page .footer-text {
+    font-size: 14px;
+   }
+   
+   
